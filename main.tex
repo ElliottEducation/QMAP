@@ -1,0 +1,207 @@
+\documentclass[12pt,a4paper,UTF8,oneside]{ctexbook} 
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+% --- 物理与数学宏包 ---
+\usepackage{amsmath,amssymb,bm,physics}
+\usepackage{siunitx}
+\AtBeginDocument{\RenewCommandCopy\qty\SI}
+\usepackage{braket}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+% --- 品牌水印与页眉设置 ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{gray!50}{Elliott Physics Coaching}}
+\fancyhead[R]{\textcolor{gray!50}{曹老师物理辅导}}
+\fancyfoot[C]{\thepage}
+
+% --- 彩色方框核心设置 ---
+\usepackage[most]{tcolorbox}
+
+% ==================== 现代教科书风格 block 定义 ====================
+
+% 1. 本节要点 (conceptBlock) - 绿色
+\newtcolorbox{conceptBlock}[1]{
+  enhanced,
+  colback=green!5!white,
+  colframe=green!70!black,
+  colbacktitle=green!70!black,
+  coltitle=white,
+  fonttitle=\bfseries\large,
+  title={本节要点：#1},
+  boxrule=0.8pt,
+  top=8pt,
+  bottom=12pt,
+  left=12pt,
+  right=12pt,
+  before skip=14pt,
+  after skip=16pt,
+  breakable,
+  attach boxed title to top left={xshift=12pt, yshift=-4pt},
+  boxed title style={colback=green!70!black, colframe=white, boxrule=0pt, sharp corners, rounded corners=north}
+}
+
+% 2. 定义 (definitionBlock) - 蓝色
+\newtcolorbox{definitionBlock}[1]{
+  enhanced,
+  colback=cyan!5!white,
+  colframe=cyan!70!black,
+  colbacktitle=cyan!75!black,
+  coltitle=white,
+  fonttitle=\bfseries\large,
+  title={定义：#1},
+  boxrule=0.8pt,
+  top=8pt,
+  bottom=12pt,
+  left=12pt,
+  right=12pt,
+  before skip=14pt,
+  after skip=16pt,
+  breakable,
+  attach boxed title to top left={xshift=12pt, yshift=-4pt},
+  boxed title style={colback=cyan!75!black, colframe=white, boxrule=0pt, sharp corners, rounded corners=north}
+}
+
+% 3. 例题 (exampleBlock) - 橙色
+\newtcolorbox{exampleBlock}[1]{
+  enhanced,
+  colback=orange!5!white,
+  colframe=orange!75!black,
+  colbacktitle=orange!80!black,
+  coltitle=white,
+  fonttitle=\bfseries\large,
+  title={例题：#1},
+  boxrule=0.8pt,
+  top=8pt,
+  bottom=12pt,
+  left=12pt,
+  right=12pt,
+  before skip=14pt,
+  after skip=16pt,
+  breakable,
+  attach boxed title to top left={xshift=12pt, yshift=-4pt},
+  boxed title style={colback=orange!80!black, colframe=white, boxrule=0pt, sharp corners, rounded corners=north}
+}
+
+% 4. 定理/公式 (theoremBlock) - 红色
+\newtcolorbox{theoremBlock}[1]{
+  enhanced,
+  colback=red!5!white,
+  colframe=red!70!black,
+  colbacktitle=red!80!black,
+  coltitle=white,
+  fonttitle=\bfseries\large,
+  title={定理/公式：#1},
+  boxrule=0.8pt,
+  top=8pt,
+  bottom=12pt,
+  left=12pt,
+  right=12pt,
+  before skip=14pt,
+  after skip=16pt,
+  breakable,
+  attach boxed title to top left={xshift=12pt, yshift=-4pt},
+  boxed title style={colback=red!80!black, colframe=white, boxrule=0pt, sharp corners, rounded corners=north}
+}
+
+% 5. 重点示意图 (diagramBlock) - 青黛色
+\newtcolorbox{diagramBlock}[1]{
+  enhanced,
+  colback=teal!5!white,
+  colframe=teal!70!black,
+  colbacktitle=teal!70!black,
+  coltitle=white,
+  fonttitle=\bfseries\large,
+  title={重点示意图：#1},
+  boxrule=0.8pt,
+  top=8pt,
+  bottom=12pt,
+  left=12pt,
+  right=12pt,
+  before skip=14pt,
+  after skip=16pt,
+  breakable,
+  attach boxed title to top left={xshift=12pt, yshift=-4pt},
+  boxed title style={colback=teal!70!black, colframe=white, boxrule=0pt, sharp corners, rounded corners=north}
+}
+
+% --- 文档信息 ---
+\title{\Huge 零基础入门量子力学 \\ \Large --- 从数学基础到原子物理 ---}
+\author{Elliott Cao (曹老师)}
+\date{\today}
+
+\begin{document}
+
+% --- 1. 标题页 ---
+\maketitle
+\thispagestyle{empty} 
+
+% --- 2. 目录页 ---
+\frontmatter 
+\tableofcontents
+
+% --- 3. 目录后的自定义空白页 ---
+\clearpage
+\thispagestyle{empty}
+\mbox{}
+\vfill
+\begin{center}
+    \textcolor{gray!60}{\Large\bfseries\itshape This page intentionally left blank}
+\end{center}
+\vfill
+\clearpage
+
+% --- 4. 前言 ---
+\include{0-preface}
+
+% --- 5. 正式内容 ---
+\mainmatter 
+
+% ================================================================
+% Part 1: 数学基础复习 (Math Toolbox)
+% ================================================================
+\part{数学基础复习}
+\include{chapters/1-1-limit}
+\include{chapters/1-2-integral}
+\include{chapters/1-3-linear-algebra}
+\include{chapters/1-4-vector-calculus}
+\include{chapters/1-5-ode}
+\include{chapters/1-6-pde}
+\include{chapters/1-7-curvilinear-coords}
+\include{chapters/1-8-complex-analysis}
+\include{chapters/1-9-lagrangian}
+\include{chapters/1-10-hamiltonian}
+
+% ================================================================
+% Part 2: 量子力学核心 (Core Quantum Mechanics)
+% ================================================================
+\part{量子力学核心公设}
+\include{chapters/2-1-qm-history}
+\include{chapters/2-2-wavefunction-schrodinger}
+\include{chapters/2-3-statistical-interpretation}
+\include{chapters/2-4-uncertainty-principle}
+\include{chapters/2-5-stationary-states}
+\include{chapters/2-6-infinite-square-well}
+\include{chapters/2-7-bohr-sommerfeld}
+\include{chapters/2-8-wavefunction-summary}
+\include{chapters/2-9-quantum-state}
+
+% ================================================================
+% Part 3: 原子物理与应用 (Atomic Physics)
+% ================================================================
+\part{原子物理与进阶专题}
+\include{chapters/3-1-quantum-harmonic-oscillator}
+\include{chapters/3-2-orbital-angular-momentum}
+\include{chapters/3-3-hydrogen-atom}
+\include{chapters/3-4-multi-electron-atoms}
+\include{chapters/3-5-hydrogen-spin}
+\include{chapters/3-6-total-angular-momentum}
+\include{chapters/3-7-helium-atom}
+\include{chapters/3-8-good-quantum-numbers}
+\include{chapters/3-9-periodic-table-electron-config}
+
+\end{document}

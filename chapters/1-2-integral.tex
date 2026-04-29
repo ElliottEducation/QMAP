@@ -1,0 +1,84 @@
+\section{微分与积分}
+
+\begin{conceptBlock}{定积分与不定积分 (Integrals)}
+【数学基础】微分和积分互为逆运算。不定积分是求导的逆过程（寻找原函数），而定积分（Riemann 积分）在几何上代表曲线与横坐标轴之间围成的代数面积。它是将无穷多个无穷小的量进行求和的数学极限工具。
+
+【量子联系】量子力学本质上是建立在概率统计上的。我们无法确定粒子的精确轨迹，只能给出其在空间某处出现的概率。因此，无论是计算总概率，还是计算多次测量某个物理量（如位置、动能）的统计平均值，定积分都是唯一的核心计算手段。
+\end{conceptBlock}
+
+\begin{definitionBlock}{微积分基本定理与反常积分}
+【数学基础】
+1. \textbf{微积分基本定理}：$\int_a^b f(x) dx = F(b) - F(a)$，其中 $F'(x) = f(x)$。
+2. \textbf{反常积分 (Improper Integrals)}：积分区间无限延伸的积分，如 $\int_{-\infty}^{\infty} f(x) dx = \lim_{R \to \infty} \int_{-R}^{R} f(x) dx$。只有当这个极限存在时，积分才收敛。
+
+【量子联系】量子力学中处理的几乎都是区间为 $[-\infty, \infty]$ 或 $[0, \infty]$ 的反常积分。如果一个波函数的模平方在全空间的积分不收敛（即面积为无穷大），该波函数就无法进行归一化，也就不能代表一个真实的束缚态物理系统。
+\end{definitionBlock}
+
+\begin{theoremBlock}{分部积分法与高斯积分}
+【数学基础】
+1. \textbf{分部积分法 (Integration by Parts)}：源于乘积的求导法则，公式为 $\int_a^b u dv = uv \big|_a^b - \int_a^b v du$。它主要用于被积函数包含两种不同类型函数（如多项式与指数函数）的积分。
+2. \textbf{高斯积分}：极坐标换元法可证 $\int_{-\infty}^{\infty} e^{-ax^2} dx = \sqrt{\frac{\pi}{a}}$ ($a>0$)。
+
+【量子联系】分部积分法是证明量子算符厄米性（Hermiticity）的灵魂工具。对于束缚态，波函数在无穷远处趋于零，使得边界项 $uv \big|_{-\infty}^{\infty} = 0$，从而将算符的作用“无损地”转移到波函数的共轭上。而高斯积分则是处理谐振子波函数和量子涨落时的“家常便饭”。
+\end{theoremBlock}
+
+\begin{diagramBlock}{面积的物理意义}
+% \centering
+% \includegraphics[width=0.6\textwidth]{figures/math_area.png}
+\vspace{0.5cm}
+此处建议使用 \textsf{ScienTikZ} 绘制：画出一个任意的非负函数曲线下方的面积，表示纯数学的黎曼和。
+【量子联系】图注说明：在量子力学中，如果纵坐标是 $|\psi(x)|^2$（概率密度），那么该阴影面积就代表了在对应横坐标区间内“找到粒子”的概率。全空间的面积总和必须严格等于 1。
+\vspace{0.5cm}
+\end{diagramBlock}
+
+% ==================== 10道量子力学背景例题 ====================
+
+\begin{exampleBlock}{例题 1：一维无限深势阱的归一化}
+在宽度为 $L$ 的一维无限深势阱中，已知驻波形式的基态波函数为 $\psi(x) = A \sin(\frac{\pi x}{L})$ ($0 \le x \le L$)。请利用三角函数降次公式进行定积分，求出归一化常数 $A$。
+\vspace{2cm}
+\end{exampleBlock}
+
+\begin{exampleBlock}{例题 2：高斯波包的归一化与参数微商}
+已知基本高斯积分为 $\int_{-\infty}^{\infty} e^{-ax^2} dx = \sqrt{\frac{\pi}{a}}$。波函数 $\psi(x) = C e^{-ax^2/2}$。首先通过积分求出 $C$，随后利用对参数 $a$ 求导的技巧，计算拓展积分 $\int_{-\infty}^{\infty} x^2 e^{-ax^2} dx$。
+\vspace{2cm}
+\end{exampleBlock}
+
+\begin{exampleBlock}{例题 3：位置的期望值计算}
+对于例题 1 中无限深势阱的第一激发态波函数 $\psi_2(x) = \sqrt{\frac{2}{L}} \sin(\frac{2\pi x}{L})$，请列出期望值积分公式 $\langle x \rangle = \int_0^L \psi_2^*(x) x \psi_2(x) dx$，并运用分部积分法计算粒子出现的平均位置。
+\vspace{2cm}
+\end{exampleBlock}
+
+\begin{exampleBlock}{例题 4：动量期望值与奇偶性分析}
+证明对于任意一维空间中的实函数定态 $\psi(x)$，其动量期望值 $\langle p_x \rangle = \int_{-\infty}^{\infty} \psi(x) \left(-i\hbar \frac{d}{dx}\right) \psi(x) dx$ 必然为零。提示：分析被积函数的奇偶性或利用分部积分。
+\vspace{2cm}
+\end{exampleBlock}
+
+\begin{exampleBlock}{例题 5：分部积分法证明算符厄米性}
+动量算符 $\hat{p}_x = -i\hbar \frac{d}{dx}$ 必须是厄米算符才能保证动量测量值为实数。请严格使用分部积分法证明：若 $\psi_1(x), \psi_2(x)$ 在 $\pm\infty$ 处趋于 $0$，则积分满足 $\int_{-\infty}^{\infty} \psi_1^* (\hat{p}_x \psi_2) dx = \int_{-\infty}^{\infty} (\hat{p}_x \psi_1)^* \psi_2 dx$。
+\vspace{2cm}
+\end{exampleBlock}
+
+\begin{exampleBlock}{例题 6：态本征函数的正交性积分}
+对于一维无限深势阱，其不同能级对应的波函数 $\psi_m$ 与 $\psi_n$ ($m \neq n$) 相互正交。请通过三角函数的积化和差公式，计算定积分 $\int_0^L \sin(\frac{m\pi x}{L}) \sin(\frac{n\pi x}{L}) dx$，并证明其结果为 0。
+\vspace{2cm}
+\end{exampleBlock}
+
+\begin{exampleBlock}{例题 7：位置的不确定度（方差）计算}
+对于已归一化的高斯波包，其位置期望值 $\langle x \rangle = 0$。请计算 $\langle x^2 \rangle$ 的积分，并根据统计学公式推导出该量子态中位置的均方差（不确定度）$\Delta x$。
+\vspace{2cm}
+\end{exampleBlock}
+
+\begin{exampleBlock}{例题 8：氢原子基态平均距离的伽马函数积分}
+氢原子基态的径向波函数为 $R_{10}(r) = 2a_0^{-3/2} e^{-r/a_0}$。请列出期望值积分式 $\langle r \rangle = \int_0^\infty r |R_{10}|^2 r^2 dr$，并利用伽马函数积分性质 $\int_0^\infty x^n e^{-\alpha x} dx = \frac{n!}{\alpha^{n+1}}$ 计算电子到核的平均距离。
+\vspace{2cm}
+\end{exampleBlock}
+
+\begin{exampleBlock}{例题 9：微扰理论中的跃迁矩阵元}
+在一个一维量子系统中引入微弱扰动势 $H' = \lambda x$。请写出一级微扰能量修正的积分表达式 $E_n^{(1)} = \int \psi_n^* H' \psi_n dx$。如果未微扰波函数 $\psi_n(x)$ 具有确定的奇偶性，请讨论该积分是否为 0。
+\vspace{2cm}
+\end{exampleBlock}
+
+\begin{exampleBlock}{例题 10：动量空间波函数的傅里叶逆变换积分}
+已知动量空间波函数 $\phi(p) = \sqrt{\frac{a}{\pi\hbar}} e^{-a^2 p^2 / 2\hbar^2}$。请利用傅里叶逆变换公式 $\psi(x) = \frac{1}{\sqrt{2\pi\hbar}} \int_{-\infty}^{\infty} \phi(p) e^{ipx/\hbar} dp$，通过配方和高斯积分技巧，求出位置空间中的波函数 $\psi(x)$。
+\vspace{2cm}
+\end{exampleBlock}

@@ -1,0 +1,31 @@
+\section{哈密顿力学}
+
+\begin{conceptBlock}{哈密顿力学是量子正则量子化的基础}
+本节要点：
+\begin{itemize}
+    \item 哈密顿量 \(H = p \dot{q} - L\)
+    \item 哈密顿正则方程
+    \item 泊松括号
+\end{itemize}
+与量子力学的关联：泊松括号 \(\{q,p\} = 1\) 对应量子对易子 \([\hat{q},\hat{p}] = i\hbar\)。
+\end{conceptBlock}
+
+哈密顿形式直接对应量子力学的 Heisenberg 图像与正则量子化。
+
+\begin{definitionBlock}{哈密顿量}
+\[
+H(q, p, t) = p \dot{q} - L(q, \dot{q}, t)
+\]
+\end{definitionBlock}
+
+\begin{theoremBlock}{哈密顿正则方程}
+\[
+\dot{q}_i = \frac{\partial H}{\partial p_i}, \quad \dot{p}_i = -\frac{\partial H}{\partial q_i}
+\]
+\end{theoremBlock}
+
+\begin{theoremBlock}{泊松括号}
+\[
+\{f,g\} = \sum_i \left( \frac{\partial f}{\partial q_i}\frac{\partial g}{\partial p_i} - \frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q_i} \right)
+\]
+\end{theoremBlock}

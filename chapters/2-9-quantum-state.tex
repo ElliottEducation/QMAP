@@ -1,0 +1,33 @@
+\section{量子态}
+
+\begin{conceptBlock}{量子态}
+本节要点：
+\begin{itemize}
+    \item 狄拉克符号与量子态向量
+    \item 内积、完备性与展开
+    \item 量子态的概率诠释
+\end{itemize}
+\end{conceptBlock}
+
+引入狄拉克符号，正式进入抽象量子态描述。
+
+\begin{definitionBlock}{量子态向量（Ket）}
+\[
+|\psi\rangle \quad \text{满足} \quad \langle \psi | \psi \rangle = 1
+\]
+其对偶为 Bra \(\langle \psi|\)。
+\end{definitionBlock}
+
+\begin{theoremBlock}{完备性关系}
+\[
+\sum_n |n\rangle\langle n| = \hat{1}
+\]
+\end{theoremBlock}
+
+\begin{exampleBlock}{态的展开}
+任意量子态可展开为
+\[
+|\psi\rangle = \sum_n c_n |n\rangle, \quad c_n = \langle n | \psi \rangle
+\]
+概率 \(P_n = |c_n|^2\)。
+\end{exampleBlock}

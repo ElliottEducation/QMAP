@@ -1,0 +1,87 @@
+\chapter{数学基础复习 \en{Math Toolbox}}
+
+\section{极限与导数}
+
+\begin{conceptBlock}{极限与导数 (Limits and Derivatives)}
+【数学基础】极限是微积分的基石，用于研究函数在某一点或无穷远处的局部行为和变化趋势。导数则是基于极限定义的，描述了函数值随自变量的变化率。在几何上，一阶导数代表曲线在某一点的切线斜率，二阶导数则反映了曲线的凹凸性。
+
+【量子联系】在进入微观世界后，我们要处理的不再是具体的轨迹，而是概率波（波函数）。为了确保概率流不发生无理的“断裂”或“突变”，波函数 $\psi(x)$ 必须满足极高的数学平滑性——它不仅必须在全空间连续，其一阶导数通常也必须连续。
+\end{conceptBlock}
+
+\begin{definitionBlock}{极限与导数的严谨定义}
+【数学基础】
+1. \textbf{极限的 $\epsilon-\delta$ 定义}：对于函数 $f(x)$，若对任意给定的 $\epsilon > 0$，总存在 $\delta > 0$，使得当 $0 < |x - a| < \delta$ 时，有 $|f(x) - L| < \epsilon$，则称 $\lim_{x \to a} f(x) = L$。
+2. \textbf{导数定义}：函数在 $x$ 处的导数为极限 $f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$。
+
+【量子联系】这一纯数学定义是算符理论的基础。在位置表象下，动量算符正是由一阶空间导数构建的：$\hat{p}_x = -i\hbar \frac{d}{dx}$。如果波函数不可导，动量就失去了物理意义。
+\end{definitionBlock}
+
+\begin{theoremBlock}{泰勒级数与洛必达法则}
+【数学基础】
+1. \textbf{洛必达法则 (L'Hôpital's Rule)}：若 $\lim \frac{f(x)}{g(x)}$ 属于 $\frac{0}{0}$ 或 $\frac{\infty}{\infty}$ 型，则该极限等于 $\lim \frac{f'(x)}{g'(x)}$。
+2. \textbf{泰勒公式 (Taylor Series)}：函数在 $x_0$ 处的展开式为：
+\[ f(x) = f(x_0) + f'(x_0)(x-x_0) + \frac{1}{2!}f''(x_0)(x-x_0)^2 + \dots \]
+
+【量子联系】在物理学中，泰勒公式是极其强大的近似工具。任何平滑的势能曲线 $V(x)$ 在其极小值 $x_0$ 附近展开时，由于一阶导数 $V'(x_0)=0$，势能主要由二阶导数项决定，这直接证明了：\textbf{任何平滑势阱在底部都可以近似为量子简谐振子}。
+\end{theoremBlock}
+
+\begin{diagramBlock}{函数的连续性与可导性}
+% \centering
+% \includegraphics[width=0.6\textwidth]{figures/math_continuity.png}
+\vspace{0.5cm}
+此处建议使用 \textsf{ScienTikZ} 绘制：对比两张纯数学图表。左图展示一个带有“尖点”（连续但不可导）的绝对值函数曲线；右图展示一条平滑的曲线。
+【量子联系】图注可说明：除了在无穷大的 $\delta$ 势垒处，量子力学的波函数必须像右图一样平滑，绝不能出现左图的尖点。
+\vspace{0.5cm}
+\end{diagramBlock}
+
+% ==================== 10道量子力学背景例题 ====================
+
+\begin{exampleBlock}{例题 1：洛必达法则求解波函数原点极限}
+三维自由粒子的径向波函数包含球贝塞尔函数 $j_0(kr) = \frac{\sin(kr)}{kr}$。请利用洛必达法则计算当 $r \to 0$ 时该波函数的极限值，并解释为何电子在原子核处（原点）的概率密度是有限的。
+\vspace{2cm}
+\end{exampleBlock}
+
+\begin{exampleBlock}{例题 2：复合函数求导与高斯波包}
+高斯波包常用于描述测不准状态的自由粒子，其形式为 $\psi(x) = A e^{-a x^2}$（$a > 0$）。请利用链式法则计算一阶导数 $\frac{d\psi}{dx}$，并求出动量算符 $\hat{p}_x$ 作用于该波包的结果。
+\vspace{2cm}
+\end{exampleBlock}
+
+\begin{exampleBlock}{例题 3：二阶导数与量子动能}
+承接例题 2，请继续计算该高斯波包的二阶导数 $\frac{d^2\psi}{dx^2}$。已知一维动能算符为 $\hat{T} = -\frac{\hbar^2}{2m} \frac{d^2}{dx^2}$，请写出对应的局域动能表达式。
+\vspace{2cm}
+\end{exampleBlock}
+
+\begin{exampleBlock}{例题 4：复指数函数的偏导数}
+给定物质波的复平面波形式 $\Psi(x, t) = A e^{i(kx - \omega t)}$。请分别对空间 $x$ 和时间 $t$ 求偏导数，并借此验证该形式满足自由粒子的含时薛定谔方程 $i\hbar \frac{\partial \Psi}{\partial t} = -\frac{\hbar^2}{2m} \frac{\partial^2 \Psi}{\partial x^2}$。
+\vspace{2cm}
+\end{exampleBlock}
+
+\begin{exampleBlock}{例题 5：泰勒展开与简谐振子等效}
+双原子分子间的相互作用常采用 Lennard-Jones 势近似：$V(r) = \frac{C_{12}}{r^{12}} - \frac{C_6}{r^6}$。请利用求导找到平衡核间距 $r_0$，并在 $r_0$ 处进行泰勒展开，求出等效的简谐振动弹簧常数 $k$。
+\vspace{2cm}
+\end{exampleBlock}
+
+\begin{exampleBlock}{例题 6：乘积法则与算符对易}
+在量子力学中算符的作用顺序至关重要。请利用微积分的乘积法则计算 $\frac{d}{dx}(x\psi)$，并以此验证位置与动量算符的对易关系：$[\hat{x}, \hat{p}_x]\psi = (\hat{x}\hat{p}_x - \hat{p}_x\hat{x})\psi = i\hbar\psi$。
+\vspace{2cm}
+\end{exampleBlock}
+
+\begin{exampleBlock}{例题 7：分段函数的边界导数匹配}
+一束粒子遇到一维有限高势垒（位于 $x=0$ 处）。区域 I ($x<0$) 的波函数为 $\psi_1 = e^{ikx} + R e^{-ikx}$，区域 II ($x>0$) 的波函数为 $\psi_2 = T e^{-\kappa x}$。请根据导数连续的物理要求，在 $x=0$ 处写出切线斜率匹配的代数方程。
+\vspace{2cm}
+\end{exampleBlock}
+
+\begin{exampleBlock}{例题 8：极限与微积分基本定理的结合}
+对于势能为狄拉克 $\delta$ 函数的系统 $V(x) = -\alpha \delta(x)$，薛定谔方程在极小邻域 $[-\epsilon, \epsilon]$ 内积分。请计算 $\lim_{\epsilon \to 0} \int_{-\epsilon}^{\epsilon} \psi''(x) dx$，并证明在此特殊势场下波函数的一阶导数会出现人为的“跃变”。
+\vspace{2cm}
+\end{exampleBlock}
+
+\begin{exampleBlock}{例题 9：导数极值与玻尔半径}
+氢原子基态电子的径向概率密度分布为 $P(r) = \frac{4}{a_0^3} r^2 e^{-2r/a_0}$。请利用一阶导数求极值的方法，证明电子出现概率最大处的半径恰好等于玻尔半径 $a_0$。
+\vspace{2cm}
+\end{exampleBlock}
+
+\begin{exampleBlock}{例题 10：算符指数函数的时间导数}
+在海森堡绘景下，时间演化算符被定义为 $\hat{U}(t) = e^{-i\hat{H}t/\hbar}$。请利用指数函数的求导法则计算 $\frac{d\hat{U}}{dt}$，并证明其符合微分方程 $i\hbar \frac{d\hat{U}}{dt} = \hat{H}\hat{U}$。
+\vspace{2cm}
+\end{exampleBlock}

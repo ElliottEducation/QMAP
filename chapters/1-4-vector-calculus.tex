@@ -1,0 +1,34 @@
+\section{向量微积分}
+
+\begin{conceptBlock}{向量微积分是三维量子系统的几何工具}
+本节要点：
+\begin{itemize}
+    \item 梯度、散度、旋度
+    \item 高斯定理与斯托克斯定理
+\end{itemize}
+与量子力学的关联：角动量算符 \(\mathbf{L} = -i\hbar \mathbf{r} \times \nabla\)、Laplacian \(\nabla^2\) 在球坐标下的形式、以及磁场中的最小耦合 \(\mathbf{p} \to \mathbf{p} - q\mathbf{A}\) 都直接依赖向量微积分。
+\end{conceptBlock}
+
+三维量子系统需处理梯度、散度、旋度与积分定理。
+
+\begin{definitionBlock}{梯度}
+\[
+\nabla f = \left( \frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}, \frac{\partial f}{\partial z} \right)
+\]
+\end{definitionBlock}
+
+\begin{theoremBlock}{高斯散度定理}
+\[
+\oint_S \mathbf{F} \cdot \mathrm{d}\mathbf{A} = \int_V \nabla \cdot \mathbf{F} \, \mathrm{d}V
+\]
+\end{theoremBlock}
+
+\begin{theoremBlock}{斯托克斯定理}
+\[
+\oint_C \mathbf{F} \cdot \mathrm{d}\mathbf{l} = \int_S (\nabla \times \mathbf{F}) \cdot \mathrm{d}\mathbf{A}
+\]
+\end{theoremBlock}
+
+\begin{exampleBlock}{量子力学应用}
+角动量算符 \(\mathbf{L} = -i\hbar \mathbf{r} \times \nabla\)、磁场下的最小耦合 \(\mathbf{p} \to \mathbf{p} - q\mathbf{A}\)。
+\end{exampleBlock}
